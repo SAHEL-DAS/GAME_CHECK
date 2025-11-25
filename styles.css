@@ -1,0 +1,96 @@
+/* styles.css — compact mobile-first responsive layout */
+
+/* Variables */
+:root{
+  --bg-dark:#061126;
+  --card:rgba(255,255,255,0.03);
+  --muted:#9fb0c8;
+  --accent:#7c3aed;
+  --glass:rgba(255,255,255,0.03);
+  --gap:12px;
+  --radius:12px;
+  --max-width:1100px;
+  --compact-card-height:140px;
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#020814,#071025);color:#e8f2ff}
+.bg-overlay{position:fixed;inset:0;background-image:url('https://images.hdqwalls.com/download/the-batman-greatest-2i-2560x1440.jpg');background-size:cover;background-position:center;opacity:0.25;filter:grayscale(6%);pointer-events:none;z-index:0}
+
+/* Header */
+.site-header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;max-width:var(--max-width);margin:14px auto}
+.brand{margin:0}
+.brand .subtitle{color:var(--muted);font-size:13px;margin-top:6px}
+.right{display:flex;align-items:center;gap:10px}
+.pick-note{color:var(--muted);font-size:14px}
+.header-buttons{display:flex;gap:8px}
+.btn{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;cursor:pointer;font-size:14px}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#5b21b6);border:none;color:white}
+
+/* Main layout */
+.main{max-width:var(--max-width);margin:10px auto;padding:12px;display:grid;grid-template-columns:1fr 360px;gap:18px;z-index:2;position:relative}
+.games-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)} /* compact: 2 columns on smallest by default */
+
+/* Card style — compact */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border-radius:10px;padding:8px;border:1px solid rgba(255,255,255,0.02);display:flex;gap:10px;align-items:center;cursor:pointer;transition:transform .12s,box-shadow .12s;height:var(--compact-card-height)}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(0,0,0,0.45)}
+.card img{width:160px;height:120px;object-fit:cover;border-radius:8px;flex:none}
+.card .info{flex:1;display:flex;flex-direction:column;gap:6px}
+.card .title{font-weight:700;font-size:15px}
+.card .desc{color:var(--muted);font-size:13px;line-height:1.1}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{padding:6px 8px;border-radius:999px;font-size:12px;color:var(--muted);background:rgba(255,255,255,0.02)}
+
+/* Selected */
+.card.selected{outline:3px solid rgba(124,58,237,0.18);transform:translateY(-4px) scale(1.01);box-shadow:0 18px 42px rgba(0,0,0,0.5)}
+
+/* Result panel */
+.result-panel{background:rgba(6,18,36,0.98);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);height:calc(100vh - 140px);overflow:auto;position:sticky;top:72px}
+.hidden{display:none}
+.close{float:right;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+.muted{color:var(--muted);font-size:13px}
+.skills-container{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+
+/* Skill card */
+.skill-card{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+.skill-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.skill-name{font-weight:700}
+.slider{width:100%;margin-top:10px}
+.skill-meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.drawback{color:#ffb4b4;background:rgba(255,80,80,0.06);padding:8px;border-radius:8px;margin-top:8px;font-size:13px}
+.tip{color:#cfe9ff;background:rgba(24,144,255,0.06);padding:8px;border-radius:8px;margin-top:8px;font-size:13px}
+
+/* Summary */
+.final-notes{margin-top:12px;padding-top:8px;border-top:1px dashed rgba(255,255,255,0.03)}
+
+/* Footer */
+.site-footer{max-width:var(--max-width);margin:18px auto;padding:8px;color:var(--muted);text-align:center;font-size:13px}
+
+/* Compact responsive adjustments (mobile-first) */
+@media (max-width:520px){
+  .games-grid{grid-template-columns:repeat(1,1fr)} /* single column on smallest phones */
+  .card img{width:130px;height:100px}
+  .main{grid-template-columns:1fr; padding:10px}
+  .result-panel{position:relative;top:auto;height:auto}
+  .site-header{padding:10px}
+}
+
+/* Medium screens */
+@media (min-width:521px) and (max-width:900px){
+  .games-grid{grid-template-columns:repeat(2,1fr)} /* compact 2 columns on phones/landscape */
+  .card img{width:140px;height:110px}
+  .main{grid-template-columns:1fr 320px}
+}
+
+/* Larger screens */
+@media (min-width:901px){
+  .games-grid{grid-template-columns:repeat(3,1fr)}
+  .card img{width:160px;height:120px}
+  .main{grid-template-columns:1fr 380px}
+}
+
+/* Desktop wide */
+@media (min-width:1200px){
+  .games-grid{grid-template-columns:repeat(4,1fr)}
+}

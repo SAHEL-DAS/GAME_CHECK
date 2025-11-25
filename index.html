@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game Skill Profiler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- faint background overlay (images/background.jpg recommended 2560x1440) -->
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="left">
+      <h1 class="brand">GAME SKILLS PROFILER(BEST OF 3)</h1>
+      <p class="subtitle">TAP UP TO<strong>3 </strong>GAMES,THEN SUBMIT TO SEE YOUR COMBINED SKILLS AND STATS.</p>
+      <p>SEE THE ADVANTAGE AND DISADVANTAGE OF YOUR COMBINED SKILLS.</p>
+    </div>
+    <div class="right">
+      <div class="pick-note">Selected: <span id="selectedCount">0</span>/3</div>
+      <div class="header-buttons">
+        <button id="resetBtn" class="btn">Reset</button>
+        <button id="submitBtn" class="btn primary" disabled>Submit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="gamesGrid" class="games-grid" aria-live="polite"></section>
+
+    <aside id="resultPanel" class="result-panel hidden" aria-hidden="true">
+      <button id="closeResult" class="close" title="Close results">×</button>
+      <h2>Your Skill Profile</h2>
+      <p id="basedOn" class="muted"></p>
+
+      <div id="skillsContainer" class="skills-container"></div>
+
+      <div class="final-notes">
+        <h3>Summary & Tips</h3>
+        <div id="summaryText" class="muted"></div>
+      </div>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
